@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "X Book Image to Amazon",
+  "description": "Detects books in tweet images using AI and redirects to the country-specific Amazon site.",
+  "version": "1.1.0",
+  "permissions": ["storage", "tabs", "activeTab"],
+  "host_permissions": [
+    "https://x.com/*",
+    "https://twitter.com/*",
+    "https://pbs.twimg.com/*",
+    "https://api.anthropic.com/*",
+    "https://ipapi.co/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "X Book Finder"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "options.html"
+}
